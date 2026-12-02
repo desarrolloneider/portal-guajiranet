@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { url } from '@/lib/base-path'
+import { LOGO, LOGO_ALTO, LOGO_ANCHO } from '@/lib/logo'
 
 export const metadata: Metadata = {
   title: 'Página no encontrada',
@@ -31,7 +32,7 @@ export default function NoEncontrada() {
       }}
     >
       <a href={url('/')} aria-label="Ir al inicio de Guajiranet">
-        <img src={url('/logo-guajiranet.png')} alt="Guajiranet Telecomunicaciones" width={260} height={124} style={{ aspectRatio: '2.1', height: 'auto', maxWidth: '60vw', objectFit: 'fill' }} />
+        <img src={url(LOGO)} alt="Guajiranet Telecomunicaciones" width={LOGO_ANCHO} height={LOGO_ALTO} style={{ height: 'auto', maxWidth: '60vw', width: 300 }} />
       </a>
       <p style={{ color: 'var(--marca-azul)', fontSize: 14, fontWeight: 800, letterSpacing: '.14em', margin: '10px 0 0' }}>ERROR 404</p>
       <h1 style={{ fontSize: 'clamp(28px, 5vw, 44px)', lineHeight: 1.1, margin: 0 }}>Esta página no existe o cambió de lugar</h1>

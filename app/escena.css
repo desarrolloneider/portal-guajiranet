@@ -213,8 +213,9 @@ footer#pagar { background: #17191d; color: #e5b87e; padding: 0; }
 /* ---------- 20. Responsive del carrusel y el slider ---------- */
 
 /* ---------- 21. Logo de la marca ---------- */
-/* El logo se muestra un poco más ancho que el archivo original (746x420 = 1.78). Para ajustarlo, cambia --logo-proporcion. */
-.brand { --logo-proporcion: 2.1; }
+/* Proporción del logo (ancho / alto). Logo de Navidad: 2390x784 = 3.05, se muestra sin estirar.
+   Para volver al logo normal (lib/logo.ts) pon 2.1: ese archivo se mostraba un poco más ancho que el original (746x420 = 1.78). */
+.brand { --logo-proporcion: 3.05; }
 .brand img { aspect-ratio: var(--logo-proporcion); display: block; height: 80px; object-fit: fill; width: auto; }
 .footer-marca .brand img { height: 64px; }
 @media (max-width: 800px) { .brand img { height: 68px; }}
