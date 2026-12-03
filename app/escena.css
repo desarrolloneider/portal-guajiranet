@@ -1667,11 +1667,9 @@ body.menu-navegacion-abierto .nieve,
 .nav-header:has(.nav-dropdown:hover, .nav-dropdown:focus-within) ~ .nieve { opacity: 0; }
 
 /* ---------- 56. Mano del inicio sin bordes rectos ---------- */
-/* La imagen de la mano termina en seco a la izquierda (el brazo sale por ese borde) y, en algunos anchos, abajo.
-   Estos degradados la desvanecen en el fondo: el brazo llega a la división de la sección sin que se vea la línea del corte. */
-.hero-new .hero-mano {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .18) 7%, rgb(0 0 0 / .55) 15%, rgb(0 0 0 / .88) 22%, #000 28%), linear-gradient(to top, transparent 0%, rgb(0 0 0 / .6) 5%, #000 11%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / .18) 7%, rgb(0 0 0 / .55) 15%, rgb(0 0 0 / .88) 22%, #000 28%), linear-gradient(to top, transparent 0%, rgb(0 0 0 / .6) 5%, #000 11%);
-  mask-composite: intersect;
-}
+/* La imagen original termina en seco a la izquierda (el brazo sale por ese borde) y, en algunos anchos, abajo.
+   public/guajiranet-hand-suave.png trae esos bordes ya desvanecidos dentro del archivo: el brazo llega a la división
+   sin línea de corte. No se usa mask-image: recortaba la sombra (se veía una línea fina al moverse) y hacía más
+   pesado cada cuadro. will-change: la mano y el globo se pintan una vez y al hacer scroll solo se mueven. */
+.hero-new .hero-mano { will-change: transform, opacity; }
+.hero-new .holo-orbita { will-change: transform; }
