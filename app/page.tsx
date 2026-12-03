@@ -130,8 +130,6 @@ export default function Page() {
     <main className="min-h-screen bg-background text-foreground">
       <BarraProgreso />
       <Revelador />
-      {/* Temporada de Navidad: borra esta línea para quitar la nieve. */}
-      <Nieve />
 
       <div className="topbar">
         <div className="container flex items-center justify-between">
@@ -147,6 +145,9 @@ export default function Page() {
       </div>
 
       <NavegacionPrincipal pagoHref={PAGO} />
+
+      {/* Temporada de Navidad: borra esta línea para quitar la nieve. Va después del menú (ver .nieve en app/escena.css). */}
+      <Nieve />
 
       <BannerClave />
 

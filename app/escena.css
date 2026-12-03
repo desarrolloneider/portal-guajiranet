@@ -1597,23 +1597,71 @@ button.pago-flotante.abierto { animation: none; background: linear-gradient(135d
 @media (max-width: 640px) { .peldano-cinta { box-shadow: 0 4px 10px #2b2e3626; font-size: 11px; left: auto; padding: 3px 8px; right: 12px; top: -9px; }}
 
 /* ---------- 55. Nieve de Navidad (components/nieve.tsx) ---------- */
-/* Cubre la franja, el menú y el inicio. Va sobre el menú (z 20) y debajo de los botones flotantes (50), ventanas y guía.
-   El degradado de la máscara la desvanece poco a poco hacia la mitad de la pantalla, sin cortes. */
+/* Fija a la pantalla: sigue cayendo mientras se baja por toda la página. Va sobre el menú (z 20) y debajo de los
+   botones flotantes (50), ventanas y guía. Cubre el 62 % de arriba de la pantalla.
+   Solo se animan transform y opacity: el navegador lo hace en la tarjeta gráfica, sin depender de JavaScript,
+   y por eso la nieve no se traba al hacer scroll. */
 .nieve {
   animation: nieve-entrar 1.6s ease-out backwards;
-  height: 100vh;
+  contain: strict;
+  height: 62vh;
   left: 0;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 24%, rgba(0, 0, 0, .82) 32%, rgba(0, 0, 0, .55) 40%, rgba(0, 0, 0, .28) 48%, rgba(0, 0, 0, .1) 55%, transparent 62%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 24%, rgba(0, 0, 0, .82) 32%, rgba(0, 0, 0, .55) 40%, rgba(0, 0, 0, .28) 48%, rgba(0, 0, 0, .1) 55%, transparent 62%);
+  overflow: hidden;
   pointer-events: none;
-  position: absolute;
+  position: fixed;
   top: 0;
   transition: opacity .3s ease;
   width: 100%;
   z-index: 25;
 }
 @keyframes nieve-entrar { from { opacity: 0; } to { opacity: 1; } }
-/* Con el menú del celular o el desplegable "Más" abiertos, la nieve se aparta para no estorbar la lectura. */
+
+/* Cada copo: cae con la propiedad translate (y se desvanece) y se balancea con transform, a la vez y en el mismo elemento.
+   La caída es plena hasta el 38 % del recorrido y luego se desvanece en curva suave hasta el borde, sin cortes. */
+.copo {
+  animation-direction: normal, alternate;
+  animation-iteration-count: infinite;
+  animation-name: copo-caer, copo-vaiven-1;
+  animation-timing-function: linear, ease-in-out;
+  display: block;
+  position: absolute;
+  top: 0;
+}
+.copo-vaiven-2 { animation-name: copo-caer, copo-vaiven-2; }
+.copo-vaiven-3 { animation-name: copo-caer, copo-vaiven-3; }
+@keyframes copo-caer {
+  0% { opacity: 1; translate: 0 -40px; }
+  38% { opacity: 1; }
+  54% { opacity: .56; }
+  69% { opacity: .25; }
+  85% { opacity: .06; }
+  100% { opacity: 0; translate: 30px 62vh; }
+}
+@keyframes copo-vaiven-1 { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes copo-vaiven-2 { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes copo-vaiven-3 { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+
+/* Punto de nieve con el borde difuminado (--alfa: brillo propio de cada copo). El halo azulado da brillo sobre fondo
+   oscuro y contorno sobre las secciones blancas, donde la nieve blanca sola no se vería. */
+.copo-punto { background: radial-gradient(circle closest-side, rgb(255 255 255 / var(--alfa)) 0, rgb(255 255 255 / calc(var(--alfa) * .9)) 42%, rgb(120 150 195 / calc(var(--alfa) * .5)) 66%, rgb(120 150 195 / 0) 100%); }
+
+/* Cristal de seis brazos con ramitas y un halo azulado suave (visible también sobre blanco), que gira despacio */
+.copo-cristal {
+  animation: copo-girar linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cdefs%3E%3Cpath id='b' d='M0 0V-27M0-11.5l-7-6M0-11.5l7-6M0-18.5l-5.4-4.8M0-18.5l5.4-4.8'/%3E%3Cg id='c'%3E%3Cuse href='%23b'/%3E%3Cuse href='%23b' transform='rotate(60)'/%3E%3Cuse href='%23b' transform='rotate(120)'/%3E%3Cuse href='%23b' transform='rotate(180)'/%3E%3Cuse href='%23b' transform='rotate(240)'/%3E%3Cuse href='%23b' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cuse href='%23c' stroke='%237896c3' stroke-opacity='.55' stroke-width='5.5'/%3E%3Cuse href='%23c' stroke-width='2.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  display: block;
+  height: 100%;
+  opacity: var(--alfa);
+  width: 100%;
+}
+@keyframes copo-girar { to { transform: rotate(360deg); } }
+
+/* Con "reducir movimiento" la nieve se ve, pero quieta. */
+@media (prefers-reduced-motion: reduce) {
+  .nieve .copo, .nieve .copo-cristal { animation-play-state: paused; }
+}
+
+/* Con el menú del celular o el desplegable "Más" abiertos, la nieve se aparta para no estorbar la lectura.
+   El :has se limita al menú (la nieve va justo después en la página): sobre todo el body sería más pesado. */
 body.menu-navegacion-abierto .nieve,
-body:has(.nav-dropdown:hover) .nieve,
-body:has(.nav-dropdown:focus-within) .nieve { opacity: 0; }
+.nav-header:has(.nav-dropdown:hover, .nav-dropdown:focus-within) ~ .nieve { opacity: 0; }
