@@ -213,8 +213,9 @@ footer#pagar { background: #17191d; color: #e5b87e; padding: 0; }
 /* ---------- 20. Responsive del carrusel y el slider ---------- */
 
 /* ---------- 21. Logo de la marca ---------- */
-/* El logo se muestra un poco más ancho que el archivo original (746x420 = 1.78). Para ajustarlo, cambia --logo-proporcion. */
-.brand { --logo-proporcion: 2.1; }
+/* Proporción del logo (ancho / alto). Logo de Navidad: 2390x784 = 3.05, se muestra sin estirar.
+   Para volver al logo normal (lib/logo.ts) pon 2.1: ese archivo se mostraba un poco más ancho que el original (746x420 = 1.78). */
+.brand { --logo-proporcion: 3.05; }
 .brand img { aspect-ratio: var(--logo-proporcion); display: block; height: 80px; object-fit: fill; width: auto; }
 .footer-marca .brand img { height: 64px; }
 @media (max-width: 800px) { .brand img { height: 68px; }}
@@ -1594,3 +1595,81 @@ button.pago-flotante.abierto { animation: none; background: linear-gradient(135d
 .peldano.on .peldano-tipo { color: #d98516; }
 /* Celular: la cinta Más elegido va arriba a la derecha para no tapar los Megas */
 @media (max-width: 640px) { .peldano-cinta { box-shadow: 0 4px 10px #2b2e3626; font-size: 11px; left: auto; padding: 3px 8px; right: 12px; top: -9px; }}
+
+/* ---------- 55. Nieve de Navidad (components/nieve.tsx) ---------- */
+/* Fija a la pantalla: sigue cayendo mientras se baja por toda la página. Va sobre el menú (z 20) y debajo de los
+   botones flotantes (50), ventanas y guía. Cubre el 62 % de arriba de la pantalla.
+   Solo se animan transform y opacity: el navegador lo hace en la tarjeta gráfica, sin depender de JavaScript,
+   y por eso la nieve no se traba al hacer scroll. */
+.nieve {
+  animation: nieve-entrar 1.6s ease-out backwards;
+  contain: strict;
+  height: 62vh;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  transition: opacity .3s ease;
+  width: 100%;
+  z-index: 25;
+}
+@keyframes nieve-entrar { from { opacity: 0; } to { opacity: 1; } }
+
+/* Cada copo: cae con la propiedad translate (y se desvanece) y se balancea con transform, a la vez y en el mismo elemento.
+   La caída es plena hasta el 38 % del recorrido y luego se desvanece en curva suave hasta el borde, sin cortes. */
+.copo {
+  animation-direction: normal, alternate;
+  animation-iteration-count: infinite;
+  animation-name: copo-caer, copo-vaiven-1;
+  animation-timing-function: linear, ease-in-out;
+  display: block;
+  position: absolute;
+  top: 0;
+}
+.copo-vaiven-2 { animation-name: copo-caer, copo-vaiven-2; }
+.copo-vaiven-3 { animation-name: copo-caer, copo-vaiven-3; }
+@keyframes copo-caer {
+  0% { opacity: 1; translate: 0 -40px; }
+  38% { opacity: 1; }
+  54% { opacity: .56; }
+  69% { opacity: .25; }
+  85% { opacity: .06; }
+  100% { opacity: 0; translate: 30px 62vh; }
+}
+@keyframes copo-vaiven-1 { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes copo-vaiven-2 { from { transform: translateX(-12px); } to { transform: translateX(12px); } }
+@keyframes copo-vaiven-3 { from { transform: translateX(-20px); } to { transform: translateX(20px); } }
+
+/* Punto de nieve con el borde difuminado (--alfa: brillo propio de cada copo). El halo azulado da brillo sobre fondo
+   oscuro y contorno sobre las secciones blancas, donde la nieve blanca sola no se vería. */
+.copo-punto { background: radial-gradient(circle closest-side, rgb(255 255 255 / var(--alfa)) 0, rgb(255 255 255 / calc(var(--alfa) * .9)) 42%, rgb(120 150 195 / calc(var(--alfa) * .5)) 66%, rgb(120 150 195 / 0) 100%); }
+
+/* Cristal de seis brazos con ramitas y un halo azulado suave (visible también sobre blanco), que gira despacio */
+.copo-cristal {
+  animation: copo-girar linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cdefs%3E%3Cpath id='b' d='M0 0V-27M0-11.5l-7-6M0-11.5l7-6M0-18.5l-5.4-4.8M0-18.5l5.4-4.8'/%3E%3Cg id='c'%3E%3Cuse href='%23b'/%3E%3Cuse href='%23b' transform='rotate(60)'/%3E%3Cuse href='%23b' transform='rotate(120)'/%3E%3Cuse href='%23b' transform='rotate(180)'/%3E%3Cuse href='%23b' transform='rotate(240)'/%3E%3Cuse href='%23b' transform='rotate(300)'/%3E%3C/g%3E%3C/defs%3E%3Cg fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cuse href='%23c' stroke='%237896c3' stroke-opacity='.55' stroke-width='5.5'/%3E%3Cuse href='%23c' stroke-width='2.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  display: block;
+  height: 100%;
+  opacity: var(--alfa);
+  width: 100%;
+}
+@keyframes copo-girar { to { transform: rotate(360deg); } }
+
+/* Con "reducir movimiento" la nieve se ve, pero quieta. */
+@media (prefers-reduced-motion: reduce) {
+  .nieve .copo, .nieve .copo-cristal { animation-play-state: paused; }
+}
+
+/* Con el menú del celular o el desplegable "Más" abiertos, la nieve se aparta para no estorbar la lectura.
+   El :has se limita al menú (la nieve va justo después en la página): sobre todo el body sería más pesado. */
+body.menu-navegacion-abierto .nieve,
+.nav-header:has(.nav-dropdown:hover, .nav-dropdown:focus-within) ~ .nieve { opacity: 0; }
+
+/* ---------- 56. Mano del inicio sin bordes rectos ---------- */
+/* La imagen original termina en seco a la izquierda (el brazo sale por ese borde) y, en algunos anchos, abajo.
+   public/guajiranet-hand-suave.png trae esos bordes ya desvanecidos dentro del archivo: el brazo llega a la división
+   sin línea de corte. No se usa mask-image: recortaba la sombra (se veía una línea fina al moverse) y hacía más
+   pesado cada cuadro. will-change: la mano y el globo se pintan una vez y al hacer scroll solo se mueven. */
+.hero-new .hero-mano { will-change: transform, opacity; }
+.hero-new .holo-orbita { will-change: transform; }

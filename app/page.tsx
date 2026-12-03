@@ -11,6 +11,7 @@ import { Metricas } from '@/components/metricas'
 import { BannerCrc, InternetSano, SeguridadRed } from '@/components/info-legal'
 import { Modal } from '@/components/modal'
 import { NavegacionPrincipal } from '@/components/navegacion-principal'
+import { Nieve } from '@/components/nieve'
 import { NoticiasSlider } from '@/components/noticias-slider'
 import { PlanesSelector } from '@/components/planes-selector'
 import { Revelador } from '@/components/revelador'
@@ -18,6 +19,7 @@ import { Tutorial } from '@/components/tutorial'
 import { AccionesFlotantes, BarraProgreso } from '@/components/utilidades'
 import { LISTA_MUNICIPIOS_CON_COBERTURA } from '@/lib/cobertura'
 import { url } from '@/lib/base-path'
+import { LOGO_ALTO, LOGO_ANCHO, LOGO_CLARO } from '@/lib/logo'
 
 const pasos = [
   { icono: MousePointer2, titulo: 'Consulta tu cobertura', texto: 'Busca tu municipio en el mapa y confirma en segundos si ya llegamos a tu zona.' },
@@ -144,6 +146,9 @@ export default function Page() {
 
       <NavegacionPrincipal pagoHref={PAGO} />
 
+      {/* Temporada de Navidad: borra esta línea para quitar la nieve. Va después del menú (ver .nieve en app/escena.css). */}
+      <Nieve />
+
       <BannerClave />
 
       <Metricas />
@@ -250,7 +255,7 @@ export default function Page() {
         <BannerCrc />
         <div className="container footer-top">
           <div className="footer-col footer-marca">
-            <a href="#inicio" className="brand"><img src={url('/logo-guajiranet-claro.png')} alt="Guajiranet Telecomunicaciones" width={1280} height={720} /></a>
+            <a href="#inicio" className="brand"><img src={url(LOGO_CLARO)} alt="Guajiranet Telecomunicaciones" width={LOGO_ANCHO} height={LOGO_ALTO} /></a>
             <p>Por más de 8 años Guajiranet ISP S.A.S. ha llevado conexión segura y de calidad a hogares, comercios y empresas de La Guajira, incluidas las zonas rurales.</p>
             <div className="footer-redes">
               <a href="https://www.facebook.com/profile.php?id=100084242560939" target="_blank" rel="noreferrer" aria-label="Facebook"><IconoFacebook /></a>

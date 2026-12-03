@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { ArrowRight, Check, IdCard, KeyRound, Mail, Sparkles, Wifi, type LucideIcon } from 'lucide-react'
 import { EVENTO_AUTOGESTION } from '@/components/autogestion'
 import { url } from '@/lib/base-path'
+import { LOGO, LOGO_ALTO, LOGO_ANCHO } from '@/lib/logo'
 
 type Paso = { icono: LucideIcon; titulo: string; texto: string; muestra: string }
 
@@ -37,7 +38,7 @@ export function BannerClave() {
       <div className="container banner-clave-caja">
         <div className="bc-texto">
           <div className="bc-marca">
-            <img src={url('/logo-guajiranet.png')} alt="Guajiranet" width={1280} height={720} loading="lazy" />
+            <img src={url(LOGO)} alt="Guajiranet" width={LOGO_ANCHO} height={LOGO_ALTO} loading="lazy" />
             <span className="bc-nuevo">
               <Sparkles size={14} aria-hidden="true" /> Nuevo
             </span>

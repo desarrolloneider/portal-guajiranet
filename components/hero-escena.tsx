@@ -50,7 +50,8 @@ export function HeroEscena() {
     <div className="hero-escena">
       <motion.img
         className="hero-mano"
-        src={url('/guajiranet-hand.png')}
+        // Versión con los bordes izquierdo y de abajo desvanecidos en el propio archivo (ver app/escena.css, sección 56).
+        src={url('/guajiranet-hand-suave.png')}
         alt="Mano formada por hilos de fibra óptica"
         width={880}
         height={1016}

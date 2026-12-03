@@ -8,6 +8,7 @@ import { HeroEscena } from '@/components/hero-escena'
 import { HeroPagos } from '@/components/hero-pagos'
 import { PRECIO_DESDE } from '@/lib/planes'
 import { url } from '@/lib/base-path'
+import { LOGO, LOGO_ALTO, LOGO_ANCHO } from '@/lib/logo'
 
 const SECCIONES = [
   { id: 'inicio', etiqueta: 'Inicio' },
@@ -80,7 +81,7 @@ export function NavegacionPrincipal(_props: Props) {
       <header className="sticky top-0 z-20 border-b border-border bg-background/95 backdrop-blur nav-header">
       <div className="container nav-header-inner">
         <a href="#inicio" className="brand" aria-label="Guajiranet inicio" onClick={irA('inicio')}>
-          <img src={url('/logo-guajiranet.png')} alt="Guajiranet Telecomunicaciones" width={1280} height={720} />
+          <img src={url(LOGO)} alt="Guajiranet Telecomunicaciones" width={LOGO_ANCHO} height={LOGO_ALTO} />
         </a>
 
         <nav className="nav-principal" aria-label="Navegación principal">
