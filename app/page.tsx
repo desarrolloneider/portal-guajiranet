@@ -11,6 +11,7 @@ import { Metricas } from '@/components/metricas'
 import { BannerCrc, InternetSano, SeguridadRed } from '@/components/info-legal'
 import { Modal } from '@/components/modal'
 import { NavegacionPrincipal } from '@/components/navegacion-principal'
+import { Nieve } from '@/components/nieve'
 import { NoticiasSlider } from '@/components/noticias-slider'
 import { PlanesSelector } from '@/components/planes-selector'
 import { Revelador } from '@/components/revelador'
@@ -129,6 +130,8 @@ export default function Page() {
     <main className="min-h-screen bg-background text-foreground">
       <BarraProgreso />
       <Revelador />
+      {/* Temporada de Navidad: borra esta línea para quitar la nieve. */}
+      <Nieve />
 
       <div className="topbar">
         <div className="container flex items-center justify-between">
