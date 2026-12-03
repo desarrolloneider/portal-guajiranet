@@ -1,0 +1,133 @@
+/* Política de privacidad de G-SIM (app/g-sim/privacidad/page.tsx).
+   Este mismo archivo va dentro del HTML independiente (scripts/generar-gsim-privacidad.mjs), así que todo está
+   limitado a .gp y empieza con un reset propio: se ve igual con o sin los estilos globales del sitio.
+   Colores: los de la paleta Grafito y Ámbar del proyecto (globals.css y escena.css). Fuentes del sistema: sin descargas. */
+
+.gp,
+.gp *,
+.gp *::before,
+.gp *::after { border: 0 solid; box-sizing: border-box; margin: 0; padding: 0; }
+
+.gp {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #ffffff;
+  color: #2b2e34;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-wrap: break-word;
+}
+.gp h1, .gp h2 { color: #2b2e34; font-family: inherit; font-weight: 700; }
+.gp strong { font-weight: 700; }
+.gp svg { display: block; vertical-align: baseline; }
+
+/* Ancho: índice (240) + aire (64) + texto (720). En pantallas menores, todo a la medida del texto. */
+.gp-ancho { margin: 0 auto; width: min(720px, calc(100% - 40px)); }
+@media (min-width: 1100px) { .gp-ancho { width: min(1024px, calc(100% - 72px)); } }
+
+/* ---------- Encabezado ---------- */
+.gp-cabecera { border-bottom: 1px solid #dce6ef; padding: 44px 0 36px; }
+.gp-logo { display: block; height: 56px; width: 162px; }
+.gp-logo svg { height: 100%; width: 100%; }
+.gp-cabecera h1 { font-size: clamp(28px, 5vw, 40px); letter-spacing: -.015em; line-height: 1.15; margin-top: 28px; }
+.gp-fecha { color: #5f6779; font-size: 15px; margin-top: 10px; }
+
+/* ---------- Cuerpo e índice ---------- */
+.gp-texto { padding-top: 40px; }
+@media (min-width: 1100px) {
+  .gp-cuerpo { align-items: start; display: grid; gap: 64px; grid-template-columns: 240px minmax(0, 720px); }
+}
+
+/* Escritorio: índice fijo a un lado */
+.gp-indice { display: none; }
+@media (min-width: 1100px) {
+  .gp-indice { display: block; max-height: calc(100vh - 64px); overflow-y: auto; padding-top: 44px; position: sticky; top: 0; }
+}
+.gp-indice-titulo,
+.gp-indice-movil summary { color: #5f6779; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.gp-indice-titulo { margin-bottom: 12px; }
+.gp-indice ul,
+.gp-indice-movil ul { list-style: none; }
+.gp-indice a,
+.gp-indice-movil a { color: #5f6779; display: block; font-size: 15px; font-weight: 500; line-height: 1.4; text-decoration: none; }
+.gp-indice a { border-left: 2px solid #dce6ef; padding: 7px 0 7px 14px; }
+.gp-indice a:hover { border-left-color: #d98516; color: #2b2e34; }
+
+/* Celular y tableta: índice arriba, plegable */
+.gp-indice-movil { background: #f5f7f9; border: 1px solid #dce6ef; border-radius: 8px; margin-top: 24px; }
+@media (min-width: 1100px) { .gp-indice-movil { display: none; } }
+.gp-indice-movil summary { align-items: center; cursor: pointer; display: flex; justify-content: space-between; list-style: none; padding: 14px 16px; }
+.gp-indice-movil summary::-webkit-details-marker { display: none; }
+.gp-indice-movil summary::after { border-bottom: 2px solid #5f6779; border-right: 2px solid #5f6779; content: ''; height: 8px; margin-right: 4px; transform: translateY(-2px) rotate(45deg); width: 8px; }
+.gp-indice-movil[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.gp-indice-movil nav { border-top: 1px solid #dce6ef; padding: 6px 16px 10px; }
+.gp-indice-movil a { padding: 9px 0; }
+.gp-indice-movil a:hover { color: #2b2e34; }
+
+/* ---------- Texto ---------- */
+.gp-texto section { scroll-margin-top: 24px; }
+.gp-texto section + section { border-top: 1px solid #dce6ef; margin-top: 44px; padding-top: 40px; }
+.gp-texto h2 { font-size: 22px; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 16px; }
+.gp-texto p + p,
+.gp-texto ul + p,
+.gp-texto .gp-tabla + p { margin-top: 16px; }
+.gp-texto a { color: #7a5300; text-decoration: underline; text-decoration-color: #d98516; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.gp-texto a:hover { text-decoration-thickness: 2px; }
+
+.gp-lista { list-style: disc; margin: 16px 0; padding-left: 22px; }
+.gp-lista li + li { margin-top: 8px; }
+.gp-lista li::marker { color: #d98516; }
+
+/* Recuadro de eliminar cuenta (#eliminar-cuenta: esa URL va en Play Console) */
+.gp-recuadro { background: #fff6e2; border: 1px solid #f5cc96; border-left: 4px solid #d98516; border-radius: 8px; margin-top: 24px; padding: 20px 22px; scroll-margin-top: 24px; }
+.gp-recuadro p + p { margin-top: 14px; }
+
+/* ---------- Tablas ---------- */
+.gp-tabla { border: 1px solid #dce6ef; border-radius: 8px; margin: 24px 0; overflow: hidden; position: relative; }
+.gp-tabla table { border-collapse: collapse; font-size: 15px; line-height: 1.5; width: 100%; }
+.gp-tabla th { background: #f5f7f9; border-bottom: 1px solid #dce6ef; font-weight: 700; padding: 12px 14px; text-align: left; vertical-align: bottom; }
+.gp-tabla td { padding: 12px 14px; vertical-align: top; }
+.gp-tabla tbody tr + tr td { border-top: 1px solid #dce6ef; }
+.gp-tabla td:first-child { font-weight: 600; width: 34%; }
+.gp-tabla td:nth-child(2) { width: 38%; }
+
+/* Celular: cada fila es una tarjeta con el nombre de la columna encima de cada dato */
+@media (max-width: 640px) {
+  .gp-tabla table, .gp-tabla tbody, .gp-tabla tr, .gp-tabla td { display: block; width: auto; }
+  .gp-tabla thead { clip: rect(0 0 0 0); clip-path: inset(50%); height: 1px; overflow: hidden; position: absolute; white-space: nowrap; width: 1px; }
+  .gp-tabla tr { padding: 14px 16px; }
+  .gp-tabla tbody tr + tr { border-top: 1px solid #dce6ef; }
+  .gp-tabla tbody tr + tr td { border-top: 0; }
+  .gp-tabla td, .gp-tabla td:nth-child(2) { padding: 0; width: auto; }
+  .gp-tabla td:first-child { font-size: 16px; font-weight: 700; width: auto; }
+  .gp-tabla td + td { margin-top: 10px; }
+  .gp-tabla td + td::before { color: #5f6779; content: attr(data-etiqueta); display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+}
+
+/* ---------- Pie ---------- */
+.gp-pie { background: #f5f7f9; border-top: 1px solid #dce6ef; color: #5f6779; font-size: 15px; line-height: 1.6; margin-top: 72px; padding: 32px 0 40px; }
+.gp-pie p + p { margin-top: 4px; }
+.gp-pie strong { color: #2b2e34; }
+.gp-pie a { color: #7a5300; font-size: inherit; font-weight: inherit; text-decoration: underline; text-decoration-color: #d98516; text-underline-offset: 3px; }
+
+/* ---------- Foco visible ---------- */
+.gp a:focus-visible,
+.gp summary:focus-visible { border-radius: 2px; outline: 3px solid #7a5300; outline-offset: 3px; }
+
+/* ---------- Impresión: sin índice ni fondos ---------- */
+@media print {
+  .gp { font-size: 11pt; min-height: 0; }
+  .gp-indice, .gp-indice-movil { display: none !important; }
+  .gp-ancho { width: auto; }
+  .gp-cuerpo { display: block; }
+  .gp-cabecera { padding-top: 0; }
+  .gp-texto { padding-top: 24px; }
+  .gp-texto section + section { margin-top: 24px; padding-top: 20px; }
+  .gp-recuadro, .gp-pie, .gp-tabla th { background: none; }
+  .gp a { color: inherit; text-decoration: none; }
+  .gp h2 { break-after: avoid; }
+  .gp-tabla tr, .gp-recuadro { break-inside: avoid; }
+  .gp-pie { margin-top: 32px; padding: 16px 0 0; }
+}

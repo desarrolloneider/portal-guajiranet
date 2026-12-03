@@ -1,8 +1,8 @@
-  import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Figtree } from 'next/font/google'
 import './globals.css'
 import { BASE_PATH, url } from '@/lib/base-path'
+import { Analitica } from '@/components/analitica'
 
 const titulos = Bricolage_Grotesque({ subsets: ['latin'], variable: '--fuente-titulos', display: 'swap' })
 const texto = Figtree({ subsets: ['latin'], variable: '--fuente-texto', display: 'swap' })
@@ -48,7 +48,7 @@ export default function RootLayout({
     <html lang="es" className={`${titulos.variable} ${texto.variable} bg-background`}>
       <body className="antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <Analitica />}
       </body>
     </html>
   )
