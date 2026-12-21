@@ -14,7 +14,7 @@ const PAGO_ONEPAY = PORTALES_PAGO.find((p) => p.clave === 'pay')!.href
 const WHATSAPP = '573009139909'
 const CORREO = 'info@guajiranet.com'
 
-type Vista = null | 'velocidad' | 'pqrs' | 'clave'
+type Vista = null | 'velocidad' | 'pqrs'
 
 const TIPOS_PQRS = [
   ['peticion', 'Petición', 'Solicitas información sobre tu servicio.'],
@@ -187,7 +187,7 @@ const ESTADOS_FINALES = ['confirmado', 'fallido']
 // La tarea suele resolverse en menos de 30 s, con hasta 5 reintentos: se consulta cada 3 s durante unos 2 minutos.
 const MAX_CONSULTAS = 40
 
-function FormClave() {
+export function FormClave() {
   const [paso, setPaso] = useState<'datos' | 'codigo' | 'clave' | 'listo'>('datos')
   const [datos, setDatos] = useState({ cedula: '', codigo: '', clave: '', repetir: '', red: '' })
   const [correo, setCorreo] = useState('')
@@ -460,20 +460,23 @@ export function Autogestion() {
   useEffect(() => {
     const alPedir = (e: Event) => {
       const cual = (e as CustomEvent<Vista>).detail
-      if (cual === 'pqrs' || cual === 'clave' || cual === 'velocidad') setVista(cual)
+      if (cual === 'clave') window.location.assign(url('/cambio-clave'))
+      else if (cual === 'pqrs' || cual === 'velocidad') setVista(cual)
     }
     window.addEventListener(EVENTO_AUTOGESTION, alPedir)
     return () => window.removeEventListener(EVENTO_AUTOGESTION, alPedir)
   }, [])
 
-  // Las direcciones de la web vieja llegan con ?abrir=pqrs, ?abrir=clave o ?abrir=velocidad (ver next.config.mjs).
+  // Las direcciones de la web vieja llegan con ?abrir=pqrs o ?abrir=velocidad (ver next.config.mjs).
+  // ?abrir=clave (enlaces viejos guardados) manda a la página de cambio de clave.
   useEffect(() => {
-    const url = new URL(window.location.href)
-    const cual = url.searchParams.get('abrir')
-    if (cual !== 'pqrs' && cual !== 'clave' && cual !== 'velocidad') return
+    const direccion = new URL(window.location.href)
+    const cual = direccion.searchParams.get('abrir')
+    if (cual === 'clave') return window.location.replace(url('/cambio-clave'))
+    if (cual !== 'pqrs' && cual !== 'velocidad') return
     setVista(cual)
-    url.searchParams.delete('abrir')
-    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+    direccion.searchParams.delete('abrir')
+    window.history.replaceState(null, '', direccion.pathname + direccion.search + direccion.hash)
   }, [])
 
   const tarjetas = [
@@ -482,7 +485,7 @@ export function Autogestion() {
     // { icono: CreditCard, titulo: 'Pagar factura', texto: 'Paga en línea de forma rápida y segura, sin salir de casa.', accion: 'Ir a pagar', href: PAGO, whatsapp: false },
     { icono: Gauge, titulo: 'Test de velocidad', texto: 'Mide en segundos la velocidad real de tu conexión.', accion: 'Medir ahora', vista: 'velocidad' as const, whatsapp: false },
     { icono: FileText, titulo: 'Presentar un PQRS', texto: 'Radica tu petición, queja, reclamo o sugerencia.', accion: 'Radicar', vista: 'pqrs' as const, whatsapp: false },
-    { icono: KeyRound, titulo: 'Cambio de clave', texto: 'Actualiza la contraseña de tu red WiFi cuando quieras.', accion: 'Cambiar clave', vista: 'clave' as const, whatsapp: false },
+    { icono: KeyRound, titulo: 'Cambio de clave', texto: 'Actualiza la contraseña de tu red WiFi cuando quieras.', accion: 'Cambiar clave', href: url('/cambio-clave'), mismaPestana: true, whatsapp: false },
     { icono: MessageCircle, titulo: 'Hablar por WhatsApp', texto: 'Escríbenos para recibir orientación rápida y cercana.', accion: 'Escríbenos', href: `https://wa.me/${WHATSAPP}`, whatsapp: true },
   ]
 
@@ -497,9 +500,9 @@ export function Autogestion() {
         </div>
 
         <div className="auto-grid">
-          {tarjetas.map(({ icono: Icono, titulo, texto, accion, href, vista: v, whatsapp }, i) =>
+          {tarjetas.map(({ icono: Icono, titulo, texto, accion, href, vista: v, whatsapp, mismaPestana }, i) =>
             href ? (
-              <a className={`auto-card${whatsapp ? ' auto-card-whatsapp' : ''}`} href={href} target="_blank" rel="noreferrer" key={titulo} data-revelar data-delay={i * 100}>
+              <a className={`auto-card${whatsapp ? ' auto-card-whatsapp' : ''}`} href={href} {...(mismaPestana ? {} : { target: '_blank', rel: 'noreferrer' })} key={titulo} data-revelar data-delay={i * 100}>
                 <span className="auto-icono"><Icono size={21} /></span>
                 <strong>{titulo}</strong>
                 <small>{texto}</small>
@@ -523,10 +526,6 @@ export function Autogestion() {
 
       <Modal abierto={vista === 'pqrs'} onCerrar={() => setVista(null)} titulo="Presentar un PQRS" subtitulo="Petición, queja, reclamo o sugerencia" ancho={940}>
         <FormPqrs />
-      </Modal>
-
-      <Modal abierto={vista === 'clave'} onCerrar={() => setVista(null)} titulo="Cambio de clave WiFi" subtitulo="Cambia la contraseña de tu red desde aquí" ancho={760}>
-        <FormClave />
       </Modal>
     </section>
   )

@@ -1699,3 +1699,18 @@ body.menu-navegacion-abierto .nieve,
 @media (max-width: 760px) { .hero-new::before { background-size: 1200px 57px; height: 57px; } }
 /* El borde del menú pasa de beige a azul hielo: se lee como el filo de la escarcha y no como una raya aparte. */
 .nav-header { border-bottom-color: #d9eaf7; }
+
+/* ── 58. Página de cambio de clave (/cambio-clave) ── */
+.bc-cta { text-decoration: none; }
+.pagina-clave { background: #f4f6f9; min-height: 100vh; padding: 24px 18px 56px; }
+.pagina-clave-barra { align-items: center; display: flex; gap: 16px; justify-content: space-between; margin: 0 auto 24px; max-width: 760px; }
+.pagina-clave-barra img { display: block; height: auto; width: 150px; }
+.pagina-clave-volver { align-items: center; color: var(--marca-grafito); display: inline-flex; font-size: 15px; font-weight: 700; gap: 7px; text-decoration: none; }
+.pagina-clave-volver:hover { text-decoration: underline; }
+.pagina-clave-caja { animation: none; max-width: 760px; }
+.pagina-clave-caja .modal-cabecera h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
+@media (max-width: 560px) {
+  .pagina-clave { padding: 16px 12px 40px; }
+  .pagina-clave-barra img { width: 120px; }
+  .pagina-clave-caja .modal-cuerpo { padding: 22px 18px 26px; }
+}

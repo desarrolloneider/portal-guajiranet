@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react'
 import { ArrowRight, Check, IdCard, KeyRound, Mail, Sparkles, Wifi, type LucideIcon } from 'lucide-react'
-import { EVENTO_AUTOGESTION } from '@/components/autogestion'
 import { url } from '@/lib/base-path'
 import { LOGO, LOGO_ALTO, LOGO_ANCHO } from '@/lib/logo'
 
@@ -29,10 +28,6 @@ export function BannerClave() {
     return () => window.clearInterval(t)
   }, [pausa])
 
-  const abrirCambio = () => {
-    window.dispatchEvent(new CustomEvent(EVENTO_AUTOGESTION, { detail: 'clave' }))
-  }
-
   return (
     <section className="banner-clave" aria-labelledby="banner-clave-titulo">
       <div className="container banner-clave-caja">
@@ -47,9 +42,9 @@ export function BannerClave() {
             Cambia la clave de tu WiFi <em>tú mismo</em>, en minutos
           </h2>
           <p>Sin llamar, sin esperar un técnico. Hazlo desde aquí, a cualquier hora, en 4 pasos.</p>
-          <button type="button" className="bc-cta" onClick={abrirCambio}>
+          <a className="bc-cta" href={url('/cambio-clave')}>
             Cambiar mi clave ahora <ArrowRight size={18} aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <ol className="bc-pasos" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
